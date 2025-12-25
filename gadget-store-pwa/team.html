@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Наша команда - Gadget Store">
+    <meta name="theme-color" content="#2196F3">
+    <title>Наша команда - Gadget Store</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/icon-32x32.png">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/bem-blocks.css">
+</head>
+<body class="page">
+
+<!-- Header -->
+<header class="header">
+    <div class="header__container">
+        <button class="header__menu-btn" id="menuBtn">
+            <span class="header__menu-icon"></span>
+        </button>
+        <div class="header__logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Gadget Store" class="header__logo-img">
+            </a>
+        </div>
+        <a href="cart.html" class="header__cart">
+            <span class="header__cart-icon">🛒</span>
+            <span class="header__cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__header">
+        <h3 class="mobile-menu__title">Меню</h3>
+        <button class="mobile-menu__close" id="closeMenuBtn">✕</button>
+    </div>
+    <ul class="mobile-menu__list">
+        <li class="mobile-menu__item"><a href="index.html" class="mobile-menu__link">Главная</a></li>
+        <li class="mobile-menu__item"><a href="products.html" class="mobile-menu__link">Каталог</a></li>
+        <li class="mobile-menu__item"><a href="cart.html" class="mobile-menu__link">Корзина</a></li>
+        <li class="mobile-menu__item"><a href="contacts.html" class="mobile-menu__link">Контакты</a></li>
+        <li class="mobile-menu__item"><a href="team.html" class="mobile-menu__link mobile-menu__link--active">Наша команда</a></li>
+    </ul>
+</nav>
+
+<!-- Main Content -->
+<main class="main" style="padding: 2rem 1rem 100px;">
+    <div class="container" style="max-width: 1000px;">
+        <h1 class="page-title">Наша команда</h1>
+        <p class="page-subtitle">Профессионалы, которые делают Gadget Store лучшим</p>
+
+        <!-- Team Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+
+            <!-- Team Member 1 -->
+            <div class="team-card" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s;">
+                <div style="width: 150px; height: 150px; margin: 0 auto 1.5rem; border-radius: 50%; overflow: hidden; border: 4px solid #2196F3;">
+                    <img src="img/team/ceo.jpg" alt="Алексей Иванов" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150/2196F3/FFFFFF?text=AI'">
+                </div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Алексей Иванов</h3>
+                <p style="color: #2196F3; font-weight: 600; margin-bottom: 1rem;">CEO & Основатель</p>
+                <p style="color: #666; font-size: 0.875rem; line-height: 1.6;">
+                    Визионер и лидер команды. Более 10 лет опыта в e-commerce и розничной торговле электроникой.
+                </p>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+                    <a href="mailto:ceo@gadgetstore.ru" style="color: #2196F3; font-size: 1.5rem;">📧</a>
+                    <a href="tel:+74951234567" style="color: #2196F3; font-size: 1.5rem;">📞</a>
+                </div>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="team-card" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s;">
+                <div style="width: 150px; height: 150px; margin: 0 auto 1.5rem; border-radius: 50%; overflow: hidden; border: 4px solid #4CAF50;">
+                    <img src="img/team/manager.jpg" alt="Мария Петрова" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150/4CAF50/FFFFFF?text=MP'">
+                </div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Мария Петрова</h3>
+                <p style="color: #4CAF50; font-weight: 600; margin-bottom: 1rem;">Менеджер по продажам</p>
+                <p style="color: #666; font-size: 0.875rem; line-height: 1.6;">
+                    Эксперт в области клиентского сервиса. Помогает выбрать идеальный гаджет для каждого клиента.
+                </p>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+                    <a href="mailto:sales@gadgetstore.ru" style="color: #4CAF50; font-size: 1.5rem;">📧</a>
+                    <a href="tel:+74951234568" style="color: #4CAF50; font-size: 1.5rem;">📞</a>
+                </div>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="team-card" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s;">
+                <div style="width: 150px; height: 150px; margin: 0 auto 1.5rem; border-radius: 50%; overflow: hidden; border: 4px solid #FF9800;">
+                    <img src="img/team/developer.jpg" alt="Дмитрий Сидоров" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150/FF9800/FFFFFF?text=DS'">
+                </div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Дмитрий Сидоров</h3>
+                <p style="color: #FF9800; font-weight: 600; margin-bottom: 1rem;">Главный разработчик</p>
+                <p style="color: #666; font-size: 0.875rem; line-height: 1.6;">
+                    Создатель этого PWA-приложения. Специалист по современным веб-технологиям и UX/UI дизайну.
+                </p>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+                    <a href="mailto:dev@gadgetstore.ru" style="color: #FF9800; font-size: 1.5rem;">📧</a>
+                    <a href="https://github.com" style="color: #FF9800; font-size: 1.5rem;">💻</a>
+                </div>
+            </div>
+
+            <!-- Team Member 4 -->
+            <div class="team-card" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s;">
+                <div style="width: 150px; height: 150px; margin: 0 auto 1.5rem; border-radius: 50%; overflow: hidden; border: 4px solid #9C27B0;">
+                    <img src="img/team/support.jpg" alt="Елена Козлова" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150/9C27B0/FFFFFF?text=EK'">
+                </div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Елена Козлова</h3>
+                <p style="color: #9C27B0; font-weight: 600; margin-bottom: 1rem;">Служба поддержки</p>
+                <p style="color: #666; font-size: 0.875rem; line-height: 1.6;">
+                    Всегда на связи, чтобы помочь решить любой вопрос. Гарантия отличного клиентского опыта.
+                </p>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+                    <a href="mailto:support@gadgetstore.ru" style="color: #9C27B0; font-size: 1.5rem;">📧</a>
+                    <a href="tel:+74951234569" style="color: #9C27B0; font-size: 1.5rem;">📞</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Company Info -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 3rem 2rem; border-radius: 12px; margin-top: 3rem; text-align: center;">
+            <h2 style="margin-bottom: 1rem; font-size: 2rem;">Присоединяйтесь к нам!</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.125rem; opacity: 0.9;">
+                Мы всегда ищем талантливых специалистов для нашей команды
+            </p>
+            <a href="mailto:hr@gadgetstore.ru" class="btn btn--primary" style="background: #fff; color: #667eea;">
+                Отправить резюме
+            </a>
+        </div>
+    </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🏠</span>
+        <span class="bottom-nav__label">Главная</span>
+    </a>
+    <a href="products.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📦</span>
+        <span class="bottom-nav__label">Каталог</span>
+    </a>
+    <a href="cart.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🛒</span>
+        <span class="bottom-nav__label">Корзина</span>
+    </a>
+    <a href="contacts.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📞</span>
+        <span class="bottom-nav__label">Контакты</span>
+    </a>
+</nav>
+
+<script src="js/main.js"></script>
+<script>
+    // Анимация карточек при наведении
+    document.querySelectorAll('.team-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+            this.style.boxShadow = '0 8px 24px rgba(0,0,0,0.15)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+        });
+    });
+</script>
+</body>
+</html>

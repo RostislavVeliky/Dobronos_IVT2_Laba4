@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог гаджетов - смартфоны, ноутбуки, наушники и аксессуары">
+    <meta name="theme-color" content="#2196F3">
+    <title>Каталог - Gadget Store</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/icon-32x32.png">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/bem-blocks.css">
+</head>
+<body class="page">
+
+<!-- Header -->
+<header class="header">
+    <div class="header__container">
+        <button class="header__menu-btn" id="menuBtn">
+            <span class="header__menu-icon"></span>
+        </button>
+
+        <div class="header__logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Gadget Store" class="header__logo-img">
+            </a>
+        </div>
+
+        <a href="cart.html" class="header__cart">
+            <span class="header__cart-icon">🛒</span>
+            <span class="header__cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__header">
+        <h3 class="mobile-menu__title">Меню</h3>
+        <button class="mobile-menu__close" id="closeMenuBtn">✕</button>
+    </div>
+
+    <ul class="mobile-menu__list">
+        <li class="mobile-menu__item">
+            <a href="index.html" class="mobile-menu__link">Главная</a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="products.html" class="mobile-menu__link mobile-menu__link--active">Каталог</a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="cart.html" class="mobile-menu__link">Корзина</a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="contacts.html" class="mobile-menu__link">Контакты</a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="team.html" class="mobile-menu__link">Наша команда</a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Main Content -->
+<main class="main">
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-header__title">Каталог товаров</h1>
+            <p class="page-header__subtitle">Выберите категорию или просмотрите весь ассортимент</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+        <div class="container">
+            <div class="filters__container">
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <label class="filter-group__label">Категория:</label>
+                    <select class="filter-group__select" id="categoryFilter">
+                        <option value="all">Все товары</option>
+                        <option value="smartphones">Смартфоны</option>
+                        <option value="laptops">Ноутбуки</option>
+                        <option value="headphones">Наушники</option>
+                        <option value="accessories">Аксессуары</option>
+                    </select>
+                </div>
+
+                <!-- Sort -->
+                <div class="filter-group">
+                    <label class="filter-group__label">Сортировка:</label>
+                    <select class="filter-group__select" id="sortFilter">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                        <option value="rating">По рейтингу</option>
+                        <option value="name">По названию</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-catalog">
+        <div class="container">
+            <div class="products-catalog__grid" id="productsGrid">
+                <!-- Товары будут добавлены через JavaScript -->
+            </div>
+
+            <!-- Loading -->
+            <div class="products-catalog__loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Загрузка товаров...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="products-catalog__empty" id="emptyState" style="display: none;">
+                <p>😔 По вашему запросу ничего не найдено</p>
+                <button class="btn btn--primary" onclick="resetFilters()">Сбросить фильтры</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🏠</span>
+        <span class="bottom-nav__label">Главная</span>
+    </a>
+    <a href="products.html" class="bottom-nav__item bottom-nav__item--active">
+        <span class="bottom-nav__icon">📦</span>
+        <span class="bottom-nav__label">Каталог</span>
+    </a>
+    <a href="cart.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🛒</span>
+        <span class="bottom-nav__label">Корзина</span>
+    </a>
+    <a href="contacts.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📞</span>
+        <span class="bottom-nav__label">Контакты</span>
+    </a>
+</nav>
+
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script>
+    // Данные товаров
+    const productsData = [
+        {
+            id: 1,
+            name: 'iPhone 15 Pro',
+            category: 'smartphones',
+            price: 99990,
+            oldPrice: 119990,
+            rating: 5,
+            reviews: 124,
+            image: 'img/products/iphone15-pro.jpg',
+            badge: 'sale'
+        },
+        {
+            id: 2,
+            name: 'iPhone 15',
+            category: 'smartphones',
+            price: 79990,
+            oldPrice: null,
+            rating: 5,
+            reviews: 89,
+            image: 'img/products/iphone15.jpg',
+            badge: null
+        },
+        {
+            id: 3,
+            name: 'AirPods Pro 2',
+            category: 'headphones',
+            price: 24990,
+            oldPrice: null,
+            rating: 5,
+            reviews: 234,
+            image: 'img/products/airpods-pro.jpg',
+            badge: 'new'
+        },
+        {
+            id: 4,
+            name: 'AirPods 3',
+            category: 'headphones',
+            price: 18990,
+            oldPrice: null,
+            rating: 5,
+            reviews: 156,
+            image: 'img/products/airpods.jpg',
+            badge: null
+        },
+        {
+            id: 5,
+            name: 'MacBook Pro 14"',
+            category: 'laptops',
+            price: 189990,
+            oldPrice: null,
+            rating: 5,
+            reviews: 78,
+            image: 'img/products/macbook.jpg',
+            badge: null
+        },
+        {
+            id: 6,
+            name: 'MacBook Air',
+            category: 'laptops',
+            price: 119990,
+            oldPrice: 129990,
+            rating: 5,
+            reviews: 145,
+            image: 'img/products/macbook-air.jpg',
+            badge: 'sale'
+        },
+        {
+            id: 7,
+            name: 'iPad Pro 11"',
+            category: 'smartphones',
+            price: 89990,
+            oldPrice: null,
+            rating: 5,
+            reviews: 92,
+            image: 'img/products/ipad.jpg',
+            badge: null
+        },
+        {
+            id: 8,
+            name: 'Apple Watch S9',
+            category: 'accessories',
+            price: 44990,
+            oldPrice: null,
+            rating: 5,
+            reviews: 167,
+            image: 'img/products/watch.jpg',
+            badge: 'new'
+        },
+        {
+            id: 9,
+            name: 'Samsung Galaxy S24',
+            category: 'smartphones',
+            price: 84990,
+            oldPrice: 94990,
+            rating: 5,
+            reviews: 203,
+            image: 'img/products/samsung-s24.jpg',
+            badge: 'sale'
+        },
+        {
+            id: 10,
+            name: 'Xiaomi 14',
+            category: 'smartphones',
+            price: 59990,
+            oldPrice: null,
+            rating: 4,
+            reviews: 134,
+            image: 'img/products/xiaomi.jpg',
+            badge: null
+        },
+        {
+            id: 11,
+            name: 'Sony WH-1000XM5',
+            category: 'headphones',
+            price: 34990,
+            oldPrice: null,
+            rating: 5,
+            reviews: 289,
+            image: 'img/products/sony-headphones.jpg',
+            badge: null
+        },
+        {
+            id: 12,
+            name: 'JBL Flip 6',
+            category: 'accessories',
+            price: 12990,
+            oldPrice: null,
+            rating: 5,
+            reviews: 412,
+            image: 'img/products/jbl-speaker.jpg',
+            badge: null
+        },
+        {
+            id: 13,
+            name: 'Power Bank 20000mAh',
+            category: 'accessories',
+            price: 2990,
+            oldPrice: 3990,
+            rating: 4,
+            reviews: 567,
+            image: 'img/products/powerbank.jpg',
+            badge: 'sale'
+        },
+        {
+            id: 14,
+            name: 'Чехол iPhone 15 Pro',
+            category: 'accessories',
+            price: 1990,
+            oldPrice: null,
+            rating: 4,
+            reviews: 234,
+            image: 'img/products/case.jpg',
+            badge: null
+        },
+        {
+            id: 15,
+            name: 'Зарядка 65W GaN',
+            category: 'accessories',
+            price: 3490,
+            oldPrice: null,
+            rating: 5,
+            reviews: 178,
+            image: 'img/products/charger.jpg',
+            badge: 'new'
+        }
+    ];
+
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', function() {
+        renderProducts(productsData);
+        initFilters();
+    });
+
+    function renderProducts(products) {
+        const grid = document.getElementById('productsGrid');
+        const loading = document.getElementById('loading');
+        const emptyState = document.getElementById('emptyState');
+
+        if (products.length === 0) {
+            grid.innerHTML = '';
+            emptyState.style.display = 'block';
+            return;
+        }
+
+        emptyState.style.display = 'none';
+
+        grid.innerHTML = products.map(product => `
+                <article class="product-card">
+                    ${product.badge ? `<div class="product-card__badge product-card__badge--${product.badge}">${product.badge === 'sale' ? '-' + Math.round((product.oldPrice - product.price) / product.oldPrice * 100) + '%' : 'NEW'}</div>` : ''}
+                    <a href="product.html?id=${product.id}" class="product-card__image-link">
+                        <img src="${product.image}" alt="${product.name}" class="product-card__image" onerror="this.src='https://via.placeholder.com/600x600/2196F3/FFFFFF?text=${encodeURIComponent(product.name)}'">
+                    </a>
+                    <div class="product-card__content">
+                        <h3 class="product-card__title">
+                            <a href="product.html?id=${product.id}" class="product-card__link">${product.name}</a>
+                        </h3>
+                        <div class="product-card__rating">
+                            <span class="product-card__stars">${'⭐'.repeat(product.rating)}</span>
+                            <span class="product-card__reviews">(${product.reviews})</span>
+                        </div>
+                        <div class="product-card__price">
+                            ${product.oldPrice ? `<span class="product-card__price-old">${formatPrice(product.oldPrice)}</span>` : ''}
+                            <span class="product-card__price-new">${formatPrice(product.price)}</span>
+                        </div>
+                        <button class="product-card__btn btn btn--primary" onclick="addToCartFromCatalog(${product.id})">В корзину</button>
+                    </div>
+                </article>
+            `).join('');
+    }
+
+    function formatPrice(price) {
+        return price.toLocaleString('ru-RU') + '₽';
+    }
+
+    function initFilters() {
+        const categoryFilter = document.getElementById('categoryFilter');
+        const sortFilter = document.getElementById('sortFilter');
+
+        categoryFilter.addEventListener('change', applyFilters);
+        sortFilter.addEventListener('change', applyFilters);
+    }
+
+    function applyFilters() {
+        const category = document.getElementById('categoryFilter').value;
+        const sort = document.getElementById('sortFilter').value;
+
+        let filtered = [...productsData];
+
+        // Фильтр по категории
+        if (category !== 'all') {
+            filtered = filtered.filter(p => p.category === category);
+        }
+
+        // Сортировка
+        switch(sort) {
+            case 'price-asc':
+                filtered.sort((a, b) => a.price - b.price);
+                break;
+            case 'price-desc':
+                filtered.sort((a, b) => b.price - a.price);
+                break;
+            case 'rating':
+                filtered.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+                break;
+            case 'name':
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+                break;
+        }
+
+        renderProducts(filtered);
+    }
+
+    function resetFilters() {
+        document.getElementById('categoryFilter').value = 'all';
+        document.getElementById('sortFilter').value = 'default';
+        renderProducts(productsData);
+    }
+
+    function addToCartFromCatalog(productId) {
+        const product = productsData.find(p => p.id === productId);
+        if (!product) return;
+
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+        });
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        window.appFunctions.updateCartCount();
+        window.appFunctions.showNotification('Товар добавлен в корзину', 'success');
+    }
+</script>
+</body>
+</html>

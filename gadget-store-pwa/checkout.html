@@ -1,0 +1,239 @@
+<!-- ФАЙЛ 1: checkout.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Оформление заказа - Gadget Store">
+    <meta name="theme-color" content="#2196F3">
+    <title>Оформление заказа - Gadget Store</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/icon-32x32.png">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/bem-blocks.css">
+</head>
+<body class="page">
+
+<header class="header">
+    <div class="header__container">
+        <button class="header__menu-btn" id="menuBtn">
+            <span class="header__menu-icon"></span>
+        </button>
+        <div class="header__logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Gadget Store" class="header__logo-img">
+            </a>
+        </div>
+        <a href="cart.html" class="header__cart">
+            <span class="header__cart-icon">🛒</span>
+            <span class="header__cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__header">
+        <h3 class="mobile-menu__title">Меню</h3>
+        <button class="mobile-menu__close" id="closeMenuBtn">✕</button>
+    </div>
+    <ul class="mobile-menu__list">
+        <li class="mobile-menu__item"><a href="index.html" class="mobile-menu__link">Главная</a></li>
+        <li class="mobile-menu__item"><a href="products.html" class="mobile-menu__link">Каталог</a></li>
+        <li class="mobile-menu__item"><a href="cart.html" class="mobile-menu__link">Корзина</a></li>
+        <li class="mobile-menu__item"><a href="contacts.html" class="mobile-menu__link">Контакты</a></li>
+        <li class="mobile-menu__item"><a href="team.html" class="mobile-menu__link">Наша команда</a></li>
+    </ul>
+</nav>
+
+<main style="padding: 2rem 1rem 100px;">
+    <div class="container" style="max-width: 800px;">
+        <h1 class="page-title">Оформление заказа</h1>
+
+        <!-- Steps -->
+        <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; position: relative;">
+            <div style="position: absolute; top: 15px; left: 0; right: 0; height: 2px; background: #e0e0e0; z-index: 0;"></div>
+            <div style="position: relative; z-index: 1; text-align: center; flex: 1;">
+                <div style="width: 30px; height: 30px; background: #2196F3; color: white; border-radius: 50%; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</div>
+                <small>Контакты</small>
+            </div>
+            <div style="position: relative; z-index: 1; text-align: center; flex: 1;">
+                <div style="width: 30px; height: 30px; background: #e0e0e0; color: #666; border-radius: 50%; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; font-weight: bold;">2</div>
+                <small>Доставка</small>
+            </div>
+            <div style="position: relative; z-index: 1; text-align: center; flex: 1;">
+                <div style="width: 30px; height: 30px; background: #e0e0e0; color: #666; border-radius: 50%; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; font-weight: bold;">3</div>
+                <small>Оплата</small>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h2 style="margin-bottom: 1.5rem;">Контактные данные</h2>
+
+            <div class="form-group">
+                <label class="form-label">ФИО *</label>
+                <input type="text" class="form-input" id="fullName" required placeholder="Иванов Иван Иванович">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Телефон *</label>
+                <input type="tel" class="form-input" id="phone" required placeholder="+7 (999) 123-45-67">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-input" id="email" required placeholder="example@mail.com">
+            </div>
+
+            <hr style="margin: 2rem 0; border: none; border-top: 1px solid #eee;">
+
+            <h2 style="margin-bottom: 1.5rem;">Доставка</h2>
+
+            <div class="form-group">
+                <label style="display: flex; align-items: center; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; margin-bottom: 0.5rem;">
+                    <input type="radio" name="delivery" value="courier" checked style="margin-right: 1rem;">
+                    <div style="flex: 1;">
+                        <strong>Курьером</strong>
+                        <div style="font-size: 0.875rem; color: #666;">Доставка 1-2 дня - 500₽</div>
+                    </div>
+                </label>
+
+                <label style="display: flex; align-items: center; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; margin-bottom: 0.5rem;">
+                    <input type="radio" name="delivery" value="pickup" style="margin-right: 1rem;">
+                    <div style="flex: 1;">
+                        <strong>Самовывоз</strong>
+                        <div style="font-size: 0.875rem; color: #666;">Бесплатно, сегодня</div>
+                    </div>
+                </label>
+
+                <label style="display: flex; align-items: center; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer;">
+                    <input type="radio" name="delivery" value="express" style="margin-right: 1rem;">
+                    <div style="flex: 1;">
+                        <strong>Экспресс-доставка</strong>
+                        <div style="font-size: 0.875rem; color: #666;">В течение 3 часов - 1500₽</div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Адрес доставки *</label>
+                <input type="text" class="form-input" id="address" required placeholder="ул. Примерная, д. 123, кв. 45">
+            </div>
+
+            <hr style="margin: 2rem 0; border: none; border-top: 1px solid #eee;">
+
+            <h2 style="margin-bottom: 1.5rem;">Способ оплаты</h2>
+
+            <div class="form-group">
+                <label style="display: flex; align-items: center; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; margin-bottom: 0.5rem;">
+                    <input type="radio" name="payment" value="card" checked style="margin-right: 1rem;">
+                    <div>
+                        <strong>Картой онлайн</strong>
+                        <div style="font-size: 0.875rem; color: #666;">Visa, MasterCard, МИР</div>
+                    </div>
+                </label>
+
+                <label style="display: flex; align-items: center; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; margin-bottom: 0.5rem;">
+                    <input type="radio" name="payment" value="cash" style="margin-right: 1rem;">
+                    <div>
+                        <strong>Наличными курьеру</strong>
+                    </div>
+                </label>
+
+                <label style="display: flex; align-items: center; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer;">
+                    <input type="radio" name="payment" value="sbp" style="margin-right: 1rem;">
+                    <div>
+                        <strong>СБП (Система быстрых платежей)</strong>
+                    </div>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Комментарий к заказу</label>
+                <textarea class="form-textarea" rows="3" placeholder="Напишите пожелания к заказу"></textarea>
+            </div>
+
+            <!-- Summary -->
+            <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Товары:</span>
+                    <span id="cartTotal">0₽</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Доставка:</span>
+                    <span>500₽</span>
+                </div>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #ddd;">
+                <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: bold;">
+                    <span>Итого:</span>
+                    <span style="color: #2196F3;" id="totalPrice">0₽</span>
+                </div>
+            </div>
+
+            <button class="btn btn--primary btn--block" onclick="submitOrder()" style="margin-top: 1.5rem;">
+                Оформить заказ
+            </button>
+
+            <a href="cart.html" class="btn btn--outline btn--block" style="margin-top: 1rem;">
+                ← Вернуться в корзину
+            </a>
+        </div>
+    </div>
+</main>
+
+<nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🏠</span>
+        <span class="bottom-nav__label">Главная</span>
+    </a>
+    <a href="products.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📦</span>
+        <span class="bottom-nav__label">Каталог</span>
+    </a>
+    <a href="cart.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🛒</span>
+        <span class="bottom-nav__label">Корзина</span>
+    </a>
+    <a href="contacts.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📞</span>
+        <span class="bottom-nav__label">Контакты</span>
+    </a>
+</nav>
+
+<script src="js/main.js"></script>
+<script>
+    // Расчет суммы
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+    const delivery = 500;
+    const total = subtotal + delivery;
+
+    document.getElementById('cartTotal').textContent = subtotal.toLocaleString('ru-RU') + '₽';
+    document.getElementById('totalPrice').textContent = total.toLocaleString('ru-RU') + '₽';
+
+    function submitOrder() {
+        const fullName = document.getElementById('fullName').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const address = document.getElementById('address').value;
+
+        if (!fullName || !phone || !email || !address) {
+            window.appFunctions.showNotification('Заполните все обязательные поля', 'warning');
+            return;
+        }
+
+        // Очищаем корзину
+        localStorage.removeItem('cart');
+        window.appFunctions.updateCartCount();
+
+        // Показываем успех
+        window.appFunctions.showNotification('Заказ успешно оформлен! Номер заказа: #' + Math.floor(Math.random() * 10000), 'success');
+
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 2000);
+    }
+</script>
+</body>
+</html>
+

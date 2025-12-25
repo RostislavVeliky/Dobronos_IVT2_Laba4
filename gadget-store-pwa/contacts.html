@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Контакты Gadget Store - адрес, телефон, email">
+    <meta name="theme-color" content="#2196F3">
+    <title>Контакты - Gadget Store</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/icon-32x32.png">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/bem-blocks.css">
+</head>
+<body class="page">
+
+<!-- Header (такой же как на других страницах) -->
+<header class="header">
+    <div class="header__container">
+        <button class="header__menu-btn" id="menuBtn">
+            <span class="header__menu-icon"></span>
+        </button>
+        <div class="header__logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Gadget Store" class="header__logo-img">
+            </a>
+        </div>
+        <a href="cart.html" class="header__cart">
+            <span class="header__cart-icon">🛒</span>
+            <span class="header__cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<!-- Mobile Menu (такое же) -->
+<nav class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__header">
+        <h3 class="mobile-menu__title">Меню</h3>
+        <button class="mobile-menu__close" id="closeMenuBtn">✕</button>
+    </div>
+    <ul class="mobile-menu__list">
+        <li class="mobile-menu__item"><a href="index.html" class="mobile-menu__link">Главная</a></li>
+        <li class="mobile-menu__item"><a href="products.html" class="mobile-menu__link">Каталог</a></li>
+        <li class="mobile-menu__item"><a href="cart.html" class="mobile-menu__link">Корзина</a></li>
+        <li class="mobile-menu__item"><a href="contacts.html" class="mobile-menu__link mobile-menu__link--active">Контакты</a></li>
+        <li class="mobile-menu__item"><a href="team.html" class="mobile-menu__link">Наша команда</a></li>
+    </ul>
+</nav>
+
+<!-- Main Content -->
+<main class="main" style="padding: 2rem 1rem 100px;">
+    <div class="container" style="max-width: 800px;">
+        <h1 class="page-title">Контакты</h1>
+
+        <!-- Контактная информация -->
+        <section class="contact-info" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h2 style="margin-bottom: 1.5rem;">Наши контакты</h2>
+
+            <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem;">
+                <span style="font-size: 1.5rem;">📍</span>
+                <div>
+                    <strong style="display: block; margin-bottom: 0.25rem;">Адрес:</strong>
+                    <span>г. Горловка, ул. Примерная, д. 123, офис 456</span>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem;">
+                <span style="font-size: 1.5rem;">📞</span>
+                <div>
+                    <strong style="display: block; margin-bottom: 0.25rem;">Телефон:</strong>
+                    <a href="tel:+74951234567" style="color: #2196F3;">+7 (999) 111-11-11</a>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem;">
+                <span style="font-size: 1.5rem;">✉️</span>
+                <div>
+                    <strong style="display: block; margin-bottom: 0.25rem;">Email:</strong>
+                    <a href="mailto:info@gadgetstore.ru" style="color: #2196F3;">info@gadgetstore.ru</a>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <span style="font-size: 1.5rem;">🕐</span>
+                <div>
+                    <strong style="display: block; margin-bottom: 0.25rem;">Режим работы:</strong>
+                    <span>Пн-Пт: 10:00 - 21:00</span><br>
+                    <span>Сб-Вс: 11:00 - 20:00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Карта -->
+        <section style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h2 style="margin-bottom: 1.5rem;">Как нас найти</h2>
+            <div style="aspect-ratio: 16/9; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #666;">
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🗺️</div>
+                    <p>Карта будет здесь</p>
+                    <p style="font-size: 0.875rem;">(Интеграция с Google Maps или Yandex Maps)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма обратной связи -->
+        <section style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h2 style="margin-bottom: 1.5rem;">Напишите нам</h2>
+
+            <div class="form">
+                <div class="form-group">
+                    <label class="form-label">Ваше имя *</label>
+                    <input type="text" class="form-input" id="contactName" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email *</label>
+                    <input type="email" class="form-input" id="contactEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Телефон</label>
+                    <input type="tel" class="form-input" id="contactPhone">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Сообщение *</label>
+                    <textarea class="form-textarea" id="contactMessage" rows="5" required></textarea>
+                </div>
+
+                <button class="btn btn--primary btn--block" onclick="submitContactForm()">Отправить сообщение</button>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🏠</span>
+        <span class="bottom-nav__label">Главная</span>
+    </a>
+    <a href="products.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📦</span>
+        <span class="bottom-nav__label">Каталог</span>
+    </a>
+    <a href="cart.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🛒</span>
+        <span class="bottom-nav__label">Корзина</span>
+    </a>
+    <a href="contacts.html" class="bottom-nav__item bottom-nav__item--active">
+        <span class="bottom-nav__icon">📞</span>
+        <span class="bottom-nav__label">Контакты</span>
+    </a>
+</nav>
+
+<script src="js/main.js"></script>
+<script>
+    function submitContactForm() {
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const phone = document.getElementById('contactPhone').value;
+        const message = document.getElementById('contactMessage').value;
+
+        if (!name || !email || !message) {
+            window.appFunctions.showNotification('Заполните все обязательные поля', 'warning');
+            return;
+        }
+
+        // Здесь должна быть отправка на сервер
+        console.log('Отправка формы:', { name, email, phone, message });
+
+        window.appFunctions.showNotification('Спасибо! Мы свяжемся с вами в ближайшее время', 'success');
+
+        // Очистка формы
+        document.getElementById('contactName').value = '';
+        document.getElementById('contactEmail').value = '';
+        document.getElementById('contactPhone').value = '';
+        document.getElementById('contactMessage').value = '';
+    }
+</script>
+</body>
+</html>

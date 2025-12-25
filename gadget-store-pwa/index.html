@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Интернет-магазин современных гаджетов и электроники">
+  <meta name="keywords" content="гаджеты, электроника, смартфоны, наушники, аксессуары">
+  <meta name="author" content="Gadget Store">
+  <meta name="theme-color" content="#2196F3">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="GadgetStore">
+
+  <title>Gadget Store - Магазин гаджетов</title>
+
+  <!-- Manifest -->
+  <link rel="manifest" href="/gadget-store-pwa/manifest.json">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/icon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/icons/icon-180x180.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/bem-blocks.css">
+</head>
+<body class="page">
+
+<!-- Header БЭМ -->
+<header class="header">
+  <div class="header__container">
+    <button class="header__menu-btn" id="menuBtn" aria-label="Меню">
+      <span class="header__menu-icon"></span>
+    </button>
+
+    <div class="header__logo">
+      <img src="img/logo.png" alt="Gadget Store" class="header__logo-img">
+    </div>
+
+    <a href="cart.html" class="header__cart">
+      <span class="header__cart-icon">🛒</span>
+      <span class="header__cart-count">3</span>
+    </a>
+  </div>
+</header>
+
+<!-- Mobile Menu БЭМ -->
+<nav class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <h3 class="mobile-menu__title">Меню</h3>
+    <button class="mobile-menu__close" id="closeMenuBtn">✕</button>
+  </div>
+
+  <ul class="mobile-menu__list">
+    <li class="mobile-menu__item">
+      <a href="index.html" class="mobile-menu__link mobile-menu__link--active">Главная</a>
+    </li>
+    <li class="mobile-menu__item">
+      <a href="products.html" class="mobile-menu__link">Каталог</a>
+    </li>
+    <li class="mobile-menu__item">
+      <a href="cart.html" class="mobile-menu__link">Корзина</a>
+    </li>
+    <li class="mobile-menu__item">
+      <a href="contacts.html" class="mobile-menu__link">Контакты</a>
+    </li>
+    <li class="mobile-menu__item">
+      <a href="team.html" class="mobile-menu__link">Наша команда</a>
+    </li>
+  </ul>
+</nav>
+
+<!-- Main Content -->
+<main class="main">
+
+  <!-- Hero Slider БЭМ -->
+  <section class="hero-slider">
+    <div class="hero-slider__container">
+      <div class="hero-slider__slide hero-slider__slide--active">
+        <div class="hero-slider__content">
+          <h1 class="hero-slider__title">Новая коллекция смартфонов</h1>
+          <p class="hero-slider__text">Скидки до 30% на флагманы</p>
+          <a href="products.html" class="hero-slider__btn btn btn--primary">Смотреть</a>
+        </div>
+        <div class="hero-slider__image">
+          <img src="img/slider/slide1.jpg" alt="Смартфоны" class="hero-slider__img">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slider__dots">
+      <span class="hero-slider__dot hero-slider__dot--active"></span>
+      <span class="hero-slider__dot"></span>
+      <span class="hero-slider__dot"></span>
+    </div>
+  </section>
+
+  <!-- Categories БЭМ -->
+  <section class="categories">
+    <div class="categories__header">
+      <h2 class="categories__title">Категории</h2>
+    </div>
+
+    <div class="categories__grid">
+      <a href="products.html?cat=smartphones" class="category-card">
+        <div class="category-card__icon">📱</div>
+        <h3 class="category-card__title">Смартфоны</h3>
+      </a>
+
+      <a href="products.html?cat=laptops" class="category-card">
+        <div class="category-card__icon">💻</div>
+        <h3 class="category-card__title">Ноутбуки</h3>
+      </a>
+
+      <a href="products.html?cat=headphones" class="category-card">
+        <div class="category-card__icon">🎧</div>
+        <h3 class="category-card__title">Наушники</h3>
+      </a>
+
+      <a href="products.html?cat=accessories" class="category-card">
+        <div class="category-card__icon">⌚</div>
+        <h3 class="category-card__title">Аксессуары</h3>
+      </a>
+    </div>
+  </section>
+
+  <!-- Countdown Timer БЭМ -->
+  <section class="countdown">
+    <div class="countdown__container">
+      <h2 class="countdown__title">🔥 Черная пятница</h2>
+      <p class="countdown__subtitle">До конца акции осталось:</p>
+
+      <div class="countdown__timer">
+        <div class="countdown__item">
+          <span class="countdown__value" id="days">03</span>
+          <span class="countdown__label">дней</span>
+        </div>
+        <div class="countdown__separator">:</div>
+        <div class="countdown__item">
+          <span class="countdown__value" id="hours">14</span>
+          <span class="countdown__label">часов</span>
+        </div>
+        <div class="countdown__separator">:</div>
+        <div class="countdown__item">
+          <span class="countdown__value" id="minutes">25</span>
+          <span class="countdown__label">минут</span>
+        </div>
+        <div class="countdown__separator">:</div>
+        <div class="countdown__item">
+          <span class="countdown__value" id="seconds">36</span>
+          <span class="countdown__label">секунд</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products БЭМ -->
+  <section class="products">
+    <div class="products__header">
+      <h2 class="products__title">Популярные товары</h2>
+      <a href="products.html" class="products__link">Все товары →</a>
+    </div>
+
+    <div class="products__grid">
+      <!-- Product Card 1 -->
+      <article class="product-card">
+        <div class="product-card__badge product-card__badge--sale">-20%</div>
+        <a href="product.html?id=1" class="product-card__image-link">
+          <img src="img/products/iphone15.jpg" alt="iPhone 15 Pro" class="product-card__image">
+        </a>
+        <div class="product-card__content">
+          <h3 class="product-card__title">
+            <a href="product.html?id=1" class="product-card__link">iPhone 15 Pro</a>
+          </h3>
+          <div class="product-card__rating">
+            <span class="product-card__stars">⭐⭐⭐⭐⭐</span>
+            <span class="product-card__reviews">(124)</span>
+          </div>
+          <div class="product-card__price">
+            <span class="product-card__price-old">99 990₽</span>
+            <span class="product-card__price-new">79 990₽</span>
+          </div>
+          <button class="product-card__btn btn btn--primary">В корзину</button>
+        </div>
+      </article>
+
+      <!-- Product Card 2 -->
+      <article class="product-card">
+        <div class="product-card__badge product-card__badge--new">NEW</div>
+        <a href="product.html?id=2" class="product-card__image-link">
+          <img src="img/products/airpods.jpg" alt="AirPods Pro" class="product-card__image">
+        </a>
+        <div class="product-card__content">
+          <h3 class="product-card__title">
+            <a href="product.html?id=2" class="product-card__link">AirPods Pro 2</a>
+          </h3>
+          <div class="product-card__rating">
+            <span class="product-card__stars">⭐⭐⭐⭐⭐</span>
+            <span class="product-card__reviews">(89)</span>
+          </div>
+          <div class="product-card__price">
+            <span class="product-card__price-new">24 990₽</span>
+          </div>
+          <button class="product-card__btn btn btn--primary">В корзину</button>
+        </div>
+      </article>
+
+      <!-- Product Card 3 -->
+      <article class="product-card">
+        <a href="product.html?id=3" class="product-card__image-link">
+          <img src="img/products/macbook.jpg" alt="MacBook Pro" class="product-card__image">
+        </a>
+        <div class="product-card__content">
+          <h3 class="product-card__title">
+            <a href="product.html?id=3" class="product-card__link">MacBook Pro 14"</a>
+          </h3>
+          <div class="product-card__rating">
+            <span class="product-card__stars">⭐⭐⭐⭐⭐</span>
+            <span class="product-card__reviews">(156)</span>
+          </div>
+          <div class="product-card__price">
+            <span class="product-card__price-new">189 990₽</span>
+          </div>
+          <button class="product-card__btn btn btn--primary">В корзину</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Stories БЭМ (Отзывы) -->
+  <section class="stories">
+    <div class="stories__header">
+      <h2 class="stories__title">Отзывы покупателей</h2>
+    </div>
+
+    <div class="stories__container">
+      <div class="story">
+        <div class="story__avatar">
+          <img src="img/users/user1.jpg" alt="Анна" class="story__avatar-img">
+        </div>
+        <span class="story__name">Анна</span>
+      </div>
+
+      <div class="story">
+        <div class="story__avatar">
+          <img src="img/users/user2.jpg" alt="Михаил" class="story__avatar-img">
+        </div>
+        <span class="story__name">Михаил</span>
+      </div>
+
+      <div class="story">
+        <div class="story__avatar">
+          <img src="img/users/user3.jpg" alt="Елена" class="story__avatar-img">
+        </div>
+        <span class="story__name">Елена</span>
+      </div>
+
+      <div class="story">
+        <div class="story__avatar">
+          <img src="img/users/user4.jpg" alt="Дмитрий" class="story__avatar-img">
+        </div>
+        <span class="story__name">Дмитрий</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form БЭМ -->
+  <section class="contact-form">
+    <div class="contact-form__container">
+      <h2 class="contact-form__title">Остались вопросы?</h2>
+      <p class="contact-form__subtitle">Напишите нам, и мы поможем!</p>
+
+      <div class="form">
+        <div class="form__group">
+          <label class="form__label">Ваше имя</label>
+          <input type="text" class="form__input" placeholder="Введите имя" required>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label">Email</label>
+          <input type="email" class="form__input" placeholder="example@mail.com" required>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label">Сообщение</label>
+          <textarea class="form__textarea" rows="4" placeholder="Ваше сообщение" required></textarea>
+        </div>
+
+        <button class="form__submit btn btn--primary">Отправить</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation БЭМ -->
+<nav class="bottom-nav">
+  <a href="index.html" class="bottom-nav__item bottom-nav__item--active">
+    <span class="bottom-nav__icon">🏠</span>
+    <span class="bottom-nav__label">Главная</span>
+  </a>
+  <a href="products.html" class="bottom-nav__item">
+    <span class="bottom-nav__icon">📦</span>
+    <span class="bottom-nav__label">Каталог</span>
+  </a>
+  <a href="cart.html" class="bottom-nav__item">
+    <span class="bottom-nav__icon">🛒</span>
+    <span class="bottom-nav__label">Корзина</span>
+  </a>
+  <a href="contacts.html" class="bottom-nav__item">
+    <span class="bottom-nav__icon">📞</span>
+    <span class="bottom-nav__label">Контакты</span>
+  </a>
+</nav>
+
+<!-- Install PWA Prompt БЭМ -->
+<div class="install-prompt" id="installPrompt" style="display: none;">
+  <div class="install-prompt__content">
+    <div class="install-prompt__icon">📱</div>
+    <div class="install-prompt__text">
+      <h3 class="install-prompt__title">Установите приложение</h3>
+      <p class="install-prompt__description">Быстрый доступ к магазину с главного экрана</p>
+    </div>
+    <button class="install-prompt__btn btn btn--primary" id="installBtn">Установить</button>
+    <button class="install-prompt__close" id="closeInstallPrompt">✕</button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+<script>
+  // Регистрация Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('/service-worker.js')
+              .then(function(registration) {
+                console.log('Service Worker зарегистрирован:', registration.scope);
+              })
+              .catch(function(error) {
+                console.log('Ошибка регистрации Service Worker:', error);
+              });
+    });
+  }
+
+  // PWA Install Prompt
+  let deferredPrompt;
+
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+
+    // Показываем кастомный промпт
+    document.getElementById('installPrompt').style.display = 'block';
+  });
+
+  document.getElementById('installBtn').addEventListener('click', function() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+
+      deferredPrompt.userChoice.then(function(choiceResult) {
+        if (choiceResult.outcome === 'accepted') {
+          console.log('Пользователь установил PWA');
+        }
+        deferredPrompt = null;
+        document.getElementById('installPrompt').style.display = 'none';
+      });
+    }
+  });
+
+  document.getElementById('closeInstallPrompt').addEventListener('click', function() {
+    document.getElementById('installPrompt').style.display = 'none';
+  });
+</script>
+</body>
+</html>

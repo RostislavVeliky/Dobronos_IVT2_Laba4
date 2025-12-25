@@ -1,0 +1,782 @@
+/* ================================================
+   БЭМ БЛОКИ - bem-blocks.css
+   Gadget Store PWA Application
+   ================================================ */
+
+/* ===============================================
+   HEADER (Шапка)
+   =============================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header__menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.header__menu-icon,
+.header__menu-icon::before,
+.header__menu-icon::after {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: #212121;
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+.header__menu-icon::before,
+.header__menu-icon::after {
+    content: '';
+}
+
+.header__logo {
+    flex: 1;
+    text-align: center;
+}
+
+.header__logo-img {
+    height: 40px;
+    width: auto;
+}
+
+.header__cart {
+    position: relative;
+    padding: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.header__cart-icon {
+    display: block;
+}
+
+.header__cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #f44336;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* ===============================================
+   MOBILE MENU (Мобильное меню)
+   =============================================== */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    background: white;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+    z-index: 200;
+    overflow-y: auto;
+}
+
+.mobile-menu.active {
+    left: 0;
+}
+
+.mobile-menu__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.mobile-menu__title {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.mobile-menu__close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: #757575;
+}
+
+.mobile-menu__list {
+    list-style: none;
+    padding: 0;
+}
+
+.mobile-menu__item {
+    border-bottom: 1px solid #F5F5F5;
+}
+
+.mobile-menu__link {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: #212121;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.mobile-menu__link:hover,
+.mobile-menu__link--active {
+    background: #E3F2FD;
+    color: #2196F3;
+}
+
+/* ===============================================
+   HERO SLIDER (Главный слайдер)
+   =============================================== */
+.hero-slider {
+    margin-top: 65px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slider__container {
+    position: relative;
+}
+
+.hero-slider__slide {
+    display: none;
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 0 0 24px 24px;
+}
+
+.hero-slider__slide--active {
+    display: block;
+}
+
+.hero-slider__content {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-slider__title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.hero-slider__text {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-slider__btn {
+    background: white;
+    color: #667eea;
+}
+
+.hero-slider__image {
+    display: none;
+}
+
+.hero-slider__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 1rem;
+}
+
+.hero-slider__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+}
+
+.hero-slider__dot--active {
+    background: #2196F3;
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* ===============================================
+   CATEGORIES (Категории)
+   =============================================== */
+.categories {
+    padding: 2rem 1rem;
+}
+
+.categories__header {
+    margin-bottom: 1.5rem;
+}
+
+.categories__title {
+    font-size: 1.5rem;
+}
+
+.categories__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.category-card {
+    background: white;
+    padding: 2rem 1rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.category-card__icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.category-card__title {
+    font-size: 1.125rem;
+    margin: 0;
+}
+
+/* ===============================================
+   COUNTDOWN (Обратный отсчет)
+   =============================================== */
+.countdown {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 2rem 1rem;
+    margin: 2rem 1rem;
+    border-radius: 12px;
+    color: white;
+}
+
+.countdown__container {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.countdown__title {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.countdown__subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+.countdown__timer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.countdown__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown__value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.countdown__label {
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+.countdown__separator {
+    font-size: 2rem;
+    font-weight: bold;
+    align-self: center;
+}
+
+/* ===============================================
+   PRODUCTS (Товары)
+   =============================================== */
+.products {
+    padding: 2rem 1rem;
+}
+
+.products__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.products__title {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.products__link {
+    color: #2196F3;
+    font-weight: 600;
+}
+
+.products__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ===============================================
+   PRODUCT CARD (Карточка товара)
+   =============================================== */
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.product-card__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.product-card__badge--sale {
+    background: #f44336;
+    color: white;
+}
+
+.product-card__badge--new {
+    background: #4CAF50;
+    color: white;
+}
+
+.product-card__image-link {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.product-card:hover .product-card__image {
+    transform: scale(1.05);
+}
+
+.product-card__content {
+    padding: 1.5rem;
+}
+
+.product-card__title {
+    margin-bottom: 0.5rem;
+}
+
+.product-card__link {
+    color: #212121;
+    text-decoration: none;
+}
+
+.product-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.product-card__stars {
+    color: #FFC107;
+}
+
+.product-card__reviews {
+    color: #757575;
+}
+
+.product-card__price {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.product-card__price-old {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.875rem;
+}
+
+.product-card__price-new {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.product-card__btn {
+    width: 100%;
+}
+
+/* ===============================================
+   STORIES (Истории/Отзывы)
+   =============================================== */
+.stories {
+    padding: 2rem 1rem;
+    background: white;
+}
+
+.stories__header {
+    margin-bottom: 1.5rem;
+}
+
+.stories__title {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.stories__container {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+    scrollbar-width: none;
+}
+
+.stories__container::-webkit-scrollbar {
+    display: none;
+}
+
+.story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.story__avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #2196F3;
+    margin-bottom: 0.5rem;
+}
+
+.story__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story__name {
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* ===============================================
+   CONTACT FORM (Форма обратной связи)
+   =============================================== */
+.contact-form {
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 2rem 0;
+}
+
+.contact-form__container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+.contact-form__title {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.contact-form__subtitle {
+    text-align: center;
+    color: #757575;
+    margin-bottom: 2rem;
+}
+
+.form__group {
+    margin-bottom: 1.5rem;
+}
+
+.form__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form__input,
+.form__textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form__input:focus,
+.form__textarea:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+.form__textarea {
+    resize: vertical;
+}
+
+.form__submit {
+    width: 100%;
+}
+
+/* ===============================================
+   BOTTOM NAVIGATION (Нижняя навигация)
+   =============================================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem 0;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #757575;
+    padding: 0.5rem;
+    flex: 1;
+    transition: color 0.3s;
+}
+
+.bottom-nav__item--active {
+    color: #2196F3;
+}
+
+.bottom-nav__icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.bottom-nav__label {
+    font-size: 0.75rem;
+}
+
+/* ===============================================
+   INSTALL PROMPT (Промпт установки PWA)
+   =============================================== */
+.install-prompt {
+    position: fixed;
+    bottom: 80px;
+    left: 1rem;
+    right: 1rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 150;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.install-prompt__content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.install-prompt__icon {
+    font-size: 2rem;
+}
+
+.install-prompt__text {
+    flex: 1;
+}
+
+.install-prompt__title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.install-prompt__description {
+    font-size: 0.875rem;
+    color: #757575;
+}
+
+.install-prompt__btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.install-prompt__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: #757575;
+    cursor: pointer;
+}
+
+/* ===============================================
+   FILTERS (Фильтры)
+   =============================================== */
+.filters {
+    padding: 1rem;
+    background: white;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.filters__container {
+    display: flex;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.filter-group {
+    flex: 1;
+}
+
+.filter-group__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.filter-group__select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 0.875rem;
+}
+
+/* ===============================================
+   PRODUCTS CATALOG (Каталог товаров)
+   =============================================== */
+.products-catalog {
+    padding: 2rem 1rem;
+}
+
+.products-catalog__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.products-catalog__loading,
+.products-catalog__empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #757575;
+}
+
+/* ===============================================
+   RESPONSIVE
+   =============================================== */
+@media (max-width: 768px) {
+    .products__grid,
+    .products-catalog__grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1rem;
+    }
+
+    .categories__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .countdown__value {
+        font-size: 2rem;
+    }
+
+    .filters__container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-slider__title {
+        font-size: 1.5rem;
+    }
+
+    .countdown__timer {
+        gap: 0.5rem;
+    }
+
+    .countdown__value {
+        font-size: 1.5rem;
+    }
+}

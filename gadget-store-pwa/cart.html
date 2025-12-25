@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корзина покупок - Gadget Store">
+    <meta name="theme-color" content="#2196F3">
+    <title>Корзина - Gadget Store</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/icon-32x32.png">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/bem-blocks.css">
+    <style>
+        .cart-page {
+            padding: 2rem 1rem 100px;
+        }
+
+        .cart-items {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            background: #fff;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .cart-item__image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .cart-item__info {
+            flex: 1;
+        }
+
+        .cart-item__name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .cart-item__price {
+            color: #2196F3;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .cart-item__controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .cart-item__qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 4px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cart-item__qty-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .cart-item__qty {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .cart-item__remove {
+            background: none;
+            border: none;
+            color: #f44336;
+            cursor: pointer;
+            padding: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .cart-summary {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .cart-summary__row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .cart-summary__row--total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+        }
+
+        .cart-summary__total-price {
+            color: #2196F3;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .cart-empty__icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cart-empty__text {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="page">
+
+<!-- Header -->
+<header class="header">
+    <div class="header__container">
+        <button class="header__menu-btn" id="menuBtn">
+            <span class="header__menu-icon"></span>
+        </button>
+
+        <div class="header__logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Gadget Store" class="header__logo-img">
+            </a>
+        </div>
+
+        <a href="cart.html" class="header__cart">
+            <span class="header__cart-icon">🛒</span>
+            <span class="header__cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__header">
+        <h3 class="mobile-menu__title">Меню</h3>
+        <button class="mobile-menu__close" id="closeMenuBtn">✕</button>
+    </div>
+
+    <ul class="mobile-menu__list">
+        <li class="mobile-menu__item">
+            <a href="index.html" class="mobile-menu__link">Главная</a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="products.html" class="mobile-menu__link">Каталог</a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="cart.html" class="mobile-menu__link mobile-menu__link--active">Корзина</a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="contacts.html" class="mobile-menu__link">Контакты</a>
+        </li>
+        <li class="mobile-menu__item">
+            <a href="team.html" class="mobile-menu__link">Наша команда</a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Main Content -->
+<main class="cart-page">
+    <div class="container">
+        <h1 class="page-title">Корзина</h1>
+
+        <!-- Cart Items -->
+        <div id="cartContent"></div>
+    </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🏠</span>
+        <span class="bottom-nav__label">Главная</span>
+    </a>
+    <a href="products.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📦</span>
+        <span class="bottom-nav__label">Каталог</span>
+    </a>
+    <a href="cart.html" class="bottom-nav__item bottom-nav__item--active">
+        <span class="bottom-nav__icon">🛒</span>
+        <span class="bottom-nav__label">Корзина</span>
+    </a>
+    <a href="contacts.html" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📞</span>
+        <span class="bottom-nav__label">Контакты</span>
+    </a>
+</nav>
+
+<script src="js/main.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        renderCart();
+    });
+
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const contentDiv = document.getElementById('cartContent');
+
+        if (cart.length === 0) {
+            contentDiv.innerHTML = `
+                    <div class="cart-empty">
+                        <div class="cart-empty__icon">🛒</div>
+                        <div class="cart-empty__text">Ваша корзина пуста</div>
+                        <a href="products.html" class="btn btn--primary">Перейти в каталог</a>
+                    </div>
+                `;
+            return;
+        }
+
+        // Группируем товары по ID
+        const groupedCart = cart.reduce((acc, item) => {
+            const existingItem = acc.find(i => i.id === item.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                acc.push({...item, quantity: 1});
+            }
+            return acc;
+        }, []);
+
+        const itemsHTML = groupedCart.map((item, index) => `
+                <div class="cart-item" data-index="${index}">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item__image" onerror="this.src='https://via.placeholder.com/80x80/2196F3/FFFFFF?text=No+Image'">
+                    <div class="cart-item__info">
+                        <div class="cart-item__name">${item.name}</div>
+                        <div class="cart-item__price">${formatPrice(item.price)}</div>
+                        <div class="cart-item__controls">
+                            <button class="cart-item__qty-btn" onclick="changeQuantity(${item.id}, -1)">−</button>
+                            <span class="cart-item__qty">${item.quantity}</span>
+                            <button class="cart-item__qty-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                            <button class="cart-item__remove" onclick="removeFromCart(${item.id})" title="Удалить">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+        const subtotal = groupedCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const shipping = subtotal > 50000 ? 0 : 500;
+        const total = subtotal + shipping;
+
+        contentDiv.innerHTML = `
+                <div class="cart-items">
+                    ${itemsHTML}
+                </div>
+
+                <div class="cart-summary">
+                    <div class="cart-summary__row">
+                        <span>Товары (${cart.length}):</span>
+                        <span>${formatPrice(subtotal)}</span>
+                    </div>
+                    <div class="cart-summary__row">
+                        <span>Доставка:</span>
+                        <span>${shipping === 0 ? 'Бесплатно' : formatPrice(shipping)}</span>
+                    </div>
+                    <div class="cart-summary__row cart-summary__row--total">
+                        <span>Итого:</span>
+                        <span class="cart-summary__total-price">${formatPrice(total)}</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn--primary btn--block">Оформить заказ</a>
+                    <a href="products.html" class="btn btn--outline btn--block" style="margin-top: 1rem;">Продолжить покупки</a>
+                </div>
+            `;
+    }
+
+    function formatPrice(price) {
+        return price.toLocaleString('ru-RU') + '₽';
+    }
+
+    function changeQuantity(productId, delta) {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const index = cart.findIndex(item => item.id === productId);
+
+        if (delta > 0) {
+            // Добавляем копию товара
+            cart.push(cart[index]);
+        } else {
+            // Удаляем одну копию
+            const lastIndex = cart.map(i => i.id).lastIndexOf(productId);
+            cart.splice(lastIndex, 1);
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        window.appFunctions.updateCartCount();
+        renderCart();
+    }
+
+    function removeFromCart(productId) {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const filtered = cart.filter(item => item.id !== productId);
+
+        localStorage.setItem('cart', JSON.stringify(filtered));
+        window.appFunctions.updateCartCount();
+        window.appFunctions.showNotification('Товар удален из корзины', 'info');
+        renderCart();
+    }
+</script>
+</body>
+</html>

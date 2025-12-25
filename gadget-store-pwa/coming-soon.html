@@ -1,0 +1,176 @@
+<!-- ======================================== -->
+<!-- ФАЙЛ 2: coming-soon.html -->
+<!-- ======================================== -->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Скоро будет - Gadget Store">
+    <meta name="theme-color" content="#2196F3">
+    <title>Скоро будет - Gadget Store</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/icon-32x32.png">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/bem-blocks.css">
+    <style>
+        .coming-soon {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .coming-soon__icon {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .coming-soon__title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon__text {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .coming-soon__features {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+        }
+
+        .coming-soon__features h3 {
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon__features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .coming-soon__features li {
+            padding: 0.5rem 0;
+            font-size: 1.125rem;
+        }
+
+        .coming-soon__subscribe {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            color: #333;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .coming-soon__subscribe h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .coming-soon__subscribe p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .subscribe-form input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .subscribe-form button {
+            padding: 0.75rem 1.5rem;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .subscribe-form button:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="coming-soon">
+    <div class="coming-soon__icon">🚀</div>
+    <h1 class="coming-soon__title">Скоро будет!</h1>
+    <p class="coming-soon__text">
+        Мы работаем над крутыми новыми функциями, которые сделают ваши покупки еще удобнее
+    </p>
+
+    <div class="coming-soon__features">
+        <h3>Что нас ждет:</h3>
+        <ul>
+            <li>✨ Программа лояльности с баллами</li>
+            <li>🎁 Персональные рекомендации</li>
+            <li>💬 Онлайн-консультант 24/7</li>
+            <li>📱 Сравнение товаров</li>
+            <li>⭐ Расширенные отзывы с фото</li>
+            <li>🔔 Уведомления о скидках</li>
+        </ul>
+    </div>
+
+    <div class="coming-soon__subscribe">
+        <h3>Узнайте первыми!</h3>
+        <p>Подпишитесь на рассылку и получите скидку 10% на первый заказ</p>
+        <div class="subscribe-form">
+            <input type="email" placeholder="Ваш email" id="subscribeEmail">
+            <button onclick="subscribe()">Подписаться</button>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a href="index.html" style="color: white; text-decoration: none; font-size: 1.125rem; border: 2px solid white; padding: 0.75rem 2rem; border-radius: 8px; display: inline-block; transition: all 0.3s;">
+            ← Вернуться на главную
+        </a>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+    function subscribe() {
+        const email = document.getElementById('subscribeEmail').value;
+
+        if (!email || !email.includes('@')) {
+            alert('Введите корректный email');
+            return;
+        }
+
+        window.appFunctions.showNotification('Спасибо! Вы подписались на новости', 'success');
+        document.getElementById('subscribeEmail').value = '';
+    }
+</script>
+</body>
+</html>
